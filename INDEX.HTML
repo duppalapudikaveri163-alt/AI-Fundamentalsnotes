@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Toys Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Happy Toys Store</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+      <a href="orders.html">Orders</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Toys for every age!</h2>
+    <p>Choose your child's age group</p>
+  </section>
+
+  <section class="categories">
+    <button class="cat-btn active" data-age="all">All</button>
+    <button class="cat-btn" data-age="0-2">0-2 years</button>
+    <button class="cat-btn" data-age="3-5">3-5 years</button>
+    <button class="cat-btn" data-age="6-8">6-8 years</button>
+    <button class="cat-btn" data-age="9+">9+ years</button>
+  </section>
+
+  <section class="products" id="product-list">
+    <!-- Toys will appear here from script.js -->
+  </section>
+
+  <footer>
+    <p>Happy Toys Store - Made with love</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
