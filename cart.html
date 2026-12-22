@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart - Happy Toys Store</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .cart-box { max-width: 600px; margin: 20px auto; padding: 15px; }
+    .cart-item { background: white; border-radius: 12px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    .cart-item .info { display: flex; align-items: center; gap: 10px; }
+    .cart-item .emoji { font-size: 36px; }
+    .remove-btn { background: #ff6b6b; border: none; color: white; padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+    .total { font-size: 20px; font-weight: bold; text-align: right; margin: 15px 0; }
+    .checkout-btn { background: #2d9c5a; color: white; border: none; padding: 12px 20px; border-radius: 10px; font-size: 16px; cursor: pointer; width: 100%; }
+    .empty { text-align: center; padding: 30px; font-size: 18px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Happy Toys Store</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="cart.html">Cart</a>
+      <a href="orders.html">Orders</a>
+    </nav>
+  </header>
+
+  <div class="cart-box">
+    <h2>Your Cart</h2>
+    <div id="cart-items"></div>
+    <div class="total" id="total"></div>
+    <button class="checkout-btn" id="checkout" style="display:none;">Proceed to checkout</button>
+  </div>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function showCart() {
+      const box = document.getElementById("cart-items");
+      const totalBox = document.getElementById("total");
+      const checkout = document.getElementById("checkout");
+      box.innerHTML = "";
+
+      if (cart.length === 0) {
+        box.innerHTML = '<p class="empty">Your cart is empty 🧸</p>';
+        totalBox.textContent = "";
+        checkout.style.display = "none";
+        return;
+      }
+
+      let total = 0;
+      cart.forEach((toy, index) => {
+        total += toy.price;
+        const item = document.createElement("div");
+        item.className = "cart-item";
+        item.innerHTML = `
+          <div class="info">
+            <span class="emoji">${toy.emoji}</span>
+            <div>
+              <strong>${toy.name}</strong><br>
+              <span>₹${toy.price}</span>
+            </div>
+          </div>
+          <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+        `;
+        box.appendChild(item);
+      });
+
+      totalBox.textContent = "Total: ₹" + total;
+      checkout.style.display = "block";
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      showCart();
+    }
+
+    document.getElementById("checkout").addEventListener("click", () => {
+      alert("Checkout page coming next!");
+    });
+
+    showCart();
+  </script>
+</body>
+</html>
